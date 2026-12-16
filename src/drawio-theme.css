@@ -1,0 +1,214 @@
+/* Ajustes visuais do draw.io (tema sketch) para combinar com a janela do app.
+   Carregado depois do CSS do draw.io pelo preload-drawio.js; as cores seguem theme.css. */
+:root {
+  --ge-panel-color: #FFFFFF;
+  --toolbar-color: #FFFFFF;
+  --workspace-color: #F2F2F2;
+  --inactive-color: #E9EAEF;
+  --active-color: #D5D8E0;
+  --primary-color: #E8ECFC;
+  --primary-hover-color: #DCE2FB;
+  --accent-color: #E8ECFC;
+  --accent-hover-color: #DCE2FB;
+  --accent-text-color: #314CD9;
+  --border-color: #E9EAEF;
+  --highlight-color: #EEF0F4;
+  --text-color: #1A1B1E;
+
+  --dark-color: #121212;
+  --dark-toolbar-color: #1E2022;
+  --ge-dark-panel-color: #1E2022;
+  --dark-border-color: #2E3035;
+  --dark-text-color: #E8E9ED;
+  --dark-accent-color: #26305C;
+  --dark-accent-text-color: #B4C2FF;
+  --dark-active-accent-color: #2F3B70;
+  --dark-header-color: #1E2022;
+}
+
+.geEditor,
+.geDialog,
+.mxWindow,
+.mxPopupMenu,
+.geToolbarContainer,
+.geFormatContainer {
+  font-family: 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Barras e janelas flutuantes: cantos, borda fina e sombra suave */
+.geSketch .geToolbarContainer:not(.geDialog *, .mxWindow *) {
+  border-radius: 8px;
+  border-width: 1px;
+  box-shadow: 0 2px 4px rgba(34, 36, 40, 0.08);
+}
+
+html div.mxWindow,
+.geDialog {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(34, 36, 40, 0.12);
+}
+
+html body.geDarkMode .geSketch .geToolbarContainer:not(.geDialog *, .mxWindow *),
+html body.geDarkMode div.mxWindow,
+html body.geDarkMode .geDialog {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Aviso de alterações não salvas em tom de destaque, não de erro */
+.geStatus .geStatusAlert {
+  background: light-dark(#E8ECFC, #26305C) !important;
+  color: light-dark(#314CD9, #B4C2FF) !important;
+  border: none !important;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Janelas, seletor de formas e menus sempre opacos: nada do diagrama aparece através deles */
+html div.mxWindow,
+.geShapePicker,
+html div.mxPopupMenu {
+  background-color: light-dark(#FFFFFF, #1E2022);
+  opacity: 1;
+}
+
+.geSidebar .geItem,
+.geShapePicker .geItem {
+  opacity: 1;
+}
+
+/* Botões que abrem e fecham as janelas Formas e Formatar (barra superior esquerda) */
+.geSketchMainMenu .pmSeparator {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1px;
+  height: 20px;
+  margin: 0 6px;
+  vertical-align: middle;
+  background: light-dark(#D5D8E0, #3A3D44);
+}
+
+.geSketchMainMenu .pmToggle {
+  border-radius: 6px;
+}
+
+.geSketchMainMenu .pmToggle[aria-pressed="true"] {
+  background-color: light-dark(#E8ECFC, #26305C);
+}
+
+.pmToggle:focus-visible,
+.pmBtn:focus-visible,
+.pmPreviewTab:focus-visible {
+  outline: 2px solid light-dark(#3859FF, #8FA4FF);
+  outline-offset: 2px;
+}
+
+/* Pré-visualização de uma versão do histórico: cobre o editor, só para leitura */
+.pmPreview {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  background: light-dark(#F2F2F2, #121212);
+  color: light-dark(#1A1B1E, #E8E9ED);
+  font: 14px/1.4 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+.pmPreviewBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 10px;
+  padding: 6px 6px 6px 14px;
+  background: light-dark(#FFFFFF, #1E2022);
+  border: 1px solid light-dark(#E9EAEF, #2E3035);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(34, 36, 40, 0.08);
+}
+
+.pmPreviewTitle {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pmPreviewPages {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  margin-left: 8px;
+  overflow-x: auto;
+}
+
+.pmPreviewPages[hidden] {
+  display: none;
+}
+
+.pmPreviewTab {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: light-dark(#646B81, #9A9FAE);
+  font: 600 12px 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pmPreviewTab:hover {
+  background: light-dark(#F5F6F8, #26282C);
+}
+
+.pmPreviewTab[aria-selected="true"] {
+  background: light-dark(#E8ECFC, #26305C);
+  color: light-dark(#314CD9, #B4C2FF);
+}
+
+.pmPreviewSpacer {
+  flex: 1;
+}
+
+.pmBtn {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 4px;
+  background: light-dark(#E9EAEF, #2E3035);
+  color: inherit;
+  font: 600 13px 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pmBtn:hover {
+  background: light-dark(#DDDFE6, #3A3D44);
+}
+
+.pmBtnPrimary,
+.pmBtnPrimary:hover {
+  background: light-dark(#3859FF, #4A68F0);
+  color: #FFFFFF;
+}
+
+.pmPreviewStage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px 24px;
+  overflow: hidden;
+}
+
+.pmPreviewEmpty {
+  color: light-dark(#646B81, #9A9FAE);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

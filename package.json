@@ -1,0 +1,51 @@
+{
+  "name": "process-mapper",
+  "version": "1.0.0",
+  "description": "Mapeamento de processos de software com draw.io",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "generate-icons": "node scripts/generate-icons.js"
+  },
+  "build": {
+    "appId": "io.github.bismarckparentedev.processmapper",
+    "productName": "Process Mapper",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "drawio-src/src/main/webapp/**/*",
+      "build/icon.*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": "AppImage"
+    },
+    "mac": {
+      "icon": "build/icon.icns",
+      "target": "dmg"
+    }
+  },
+  "devDependencies": {
+    "electron": "^43.0.0",
+    "electron-builder": "^26.15.3",
+    "png-to-ico": "^3.0.1",
+    "sharp": "^0.35.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.107.0",
+    "@modelcontextprotocol/express": "^2.0.2",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "express": "^5.2.1",
+    "openai": "^6.45.0",
+    "zod": "^4.4.3"
+  }
+}

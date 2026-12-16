@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="./theme.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--font);
+    background: var(--panel);
+    color: var(--text);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100vh;
+  }
+  h3 { font-size: 16px; font-weight: 600; }
+
+  label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 6px; }
+  .optional { font-weight: 400; }
+
+  select, input {
+    height: 36px;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text);
+    font: 14px var(--font);
+    padding: 0 10px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  select:focus, input:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+  input::placeholder { color: var(--text-muted); }
+  input[type=password] { font-family: var(--font-mono); letter-spacing: 0.04em; }
+
+  .row { display: flex; gap: 8px; }
+  .row > div { flex: 1; }
+
+  .hint {
+    font-size: 12px; color: var(--text-muted); margin-top: 6px;
+    display: flex; gap: 6px; align-items: center;
+  }
+  .hint a { color: var(--accent); cursor: pointer; }
+
+  .err { font-size: 12px; color: var(--danger); display: none; }
+
+  .actions {
+    display: flex; gap: 8px; justify-content: flex-end; margin-top: auto;
+  }
+</style>
+</head>
+<body>
+<h3>Configurações do assistente IA</h3>
+
+<div>
+  <label>Provider</label>
+  <select id="provider" onchange="onProviderChange()">
+    <option value="anthropic">Anthropic (Claude)</option>
+    <option value="openai">OpenAI / Codex</option>
+  </select>
+</div>
+
+<div class="row">
+  <div>
+    <label>Chave de API</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false"/>
+    <div class="hint" id="hint-key">
+      <span>Obtenha em</span>
+      <a id="link-console"></a>
+    </div>
+  </div>
+  <div style="max-width:140px">
+    <label>Modelo <span class="optional">(opcional)</span></label>
+    <input id="model" type="text" placeholder="padrão"/>
+  </div>
+</div>
+
+<span class="err" id="err">Chave inválida para o provider selecionado.</span>
+
+<div class="actions">
+  <button class="btn btn-secondary" onclick="window.close()">Cancelar</button>
+  <button class="btn btn-primary" onclick="save()">Salvar</button>
+</div>
+
+<script>
+const PROVIDERS = {
+  anthropic: {
+    placeholder: 'sk-ant-api03-…',
+    prefix: 'sk-',
+    console: 'https://console.anthropic.com/settings/keys',
+    consoleLabel: 'console.anthropic.com',
+    defaultModel: 'claude-sonnet-5',
+  },
+  openai: {
+    placeholder: 'sk-proj-… ou sk-…',
+    prefix: 'sk-',
+    console: 'https://platform.openai.com/api-keys',
+    consoleLabel: 'platform.openai.com',
+    defaultModel: 'gpt-4o',
+  },
+};
+
+function onProviderChange() {
+  const p = PROVIDERS[document.getElementById('provider').value];
+  document.getElementById('key').placeholder   = p.placeholder;
+  document.getElementById('model').placeholder = p.defaultModel;
+  document.getElementById('link-console').textContent = p.consoleLabel;
+  document.getElementById('link-console').onclick = () =>
+    window.electronDialogAPI.openExternal(p.console);
+}
+
+function save() {
+  const provider = document.getElementById('provider').value;
+  const key   = document.getElementById('key').value.trim();
+  const model = document.getElementById('model').value.trim();
+  const err   = document.getElementById('err');
+
+  if (!key.startsWith('sk-')) { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+
+  window.electronDialogAPI.save({ provider, apiKey: key, model });
+  window.close();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
+
+// Inicializar com config salva
+window.electronDialogAPI.getConfig().then(cfg => {
+  if (cfg?.provider) document.getElementById('provider').value = cfg.provider;
+  if (cfg?.model)    document.getElementById('model').value    = cfg.model;
+  onProviderChange();
+  document.getElementById('key').focus();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background rounded square -->
+  <rect x="0" y="0" width="512" height="512" rx="90" fill="#1A2540"/>
+
+  <!-- Grid dots -->
+  <g fill="#2A3A5E">
+    <circle cx="140" cy="140" r="4"/><circle cx="196" cy="140" r="4"/><circle cx="252" cy="140" r="4"/><circle cx="308" cy="140" r="4"/><circle cx="364" cy="140" r="4"/>
+    <circle cx="140" cy="196" r="4"/><circle cx="196" cy="196" r="4"/><circle cx="252" cy="196" r="4"/><circle cx="308" cy="196" r="4"/><circle cx="364" cy="196" r="4"/>
+    <circle cx="140" cy="252" r="4"/><circle cx="196" cy="252" r="4"/><circle cx="252" cy="252" r="4"/><circle cx="308" cy="252" r="4"/><circle cx="364" cy="252" r="4"/>
+    <circle cx="140" cy="308" r="4"/><circle cx="196" cy="308" r="4"/><circle cx="252" cy="308" r="4"/><circle cx="308" cy="308" r="4"/><circle cx="364" cy="308" r="4"/>
+    <circle cx="140" cy="364" r="4"/><circle cx="196" cy="364" r="4"/><circle cx="252" cy="364" r="4"/><circle cx="308" cy="364" r="4"/><circle cx="364" cy="364" r="4"/>
+  </g>
+
+  <!-- Connector lines -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#4A7FD6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Start → Decision -->
+  <line x1="175" y1="256" x2="218" y2="200" stroke="#4A7FD6" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <!-- Decision → Process A -->
+  <line x1="276" y1="185" x2="318" y2="165" stroke="#4A7FD6" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <!-- Decision → Process B -->
+  <line x1="276" y1="215" x2="318" y2="295" stroke="#4A7FD6" stroke-width="3" fill="none" marker-end="url(#a)"/>
+  <!-- Process A → End -->
+  <line x1="362" y1="175" x2="362" y2="300" stroke="#4A7FD6" stroke-width="3" fill="none" marker-end="url(#a)"/>
+
+  <!-- Start node (rounded rect with hamburger lines) -->
+  <circle cx="152" cy="256" r="36" fill="#2A7D4F" stroke="#3DB06E" stroke-width="2.5"/>
+  <rect x="136" y="244" width="32" height="5" rx="2.5" fill="#fff"/>
+  <rect x="136" y="254" width="32" height="5" rx="2.5" fill="#fff"/>
+  <rect x="136" y="264" width="24" height="5" rx="2.5" fill="#fff"/>
+
+  <!-- Decision node (diamond) -->
+  <polygon points="248,168 284,198 248,228 212,198" fill="#1E3A7A" stroke="#4A7FD6" stroke-width="2.5"/>
+  <text x="248" y="205" text-anchor="middle" fill="#8AB4F8" font-family="system-ui,sans-serif" font-size="28" font-weight="700">?</text>
+
+  <!-- Process A node -->
+  <rect x="320" y="145" width="82" height="44" rx="9" fill="#1E4D7B" stroke="#4A7FD6" stroke-width="2.5"/>
+  <rect x="332" y="161" width="58" height="5" rx="2.5" fill="#8AB4F8"/>
+  <rect x="332" y="172" width="40" height="5" rx="2.5" fill="#4A7FD6"/>
+
+  <!-- Process B node -->
+  <rect x="320" y="278" width="82" height="44" rx="9" fill="#1E4D7B" stroke="#4A7FD6" stroke-width="2.5"/>
+  <rect x="332" y="294" width="58" height="5" rx="2.5" fill="#8AB4F8"/>
+  <rect x="332" y="305" width="40" height="5" rx="2.5" fill="#4A7FD6"/>
+
+  <!-- End node (double circle) -->
+  <circle cx="362" cy="340" r="32" fill="#1A2540" stroke="#4A7FD6" stroke-width="2.5"/>
+  <circle cx="362" cy="340" r="22" fill="#4A7FD6"/>
+</svg>
